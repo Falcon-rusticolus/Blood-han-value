@@ -5,17 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ff8181">
   <title>血漢值</title>
-  <link rel="preload" href="fonts/ZiXinFangMingKeBen-GuJiBan.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="img/qing-dragon.png" as="image" type="image/png">
   <style>
-    @font-face {
-      font-family: "ZXFMingKeBen";
-      src: url("fonts/ZiXinFangMingKeBen-GuJiBan.ttf") format("truetype");
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-    }
-
     :root {
       --page-bg: #ff8181;
     }
@@ -99,11 +90,6 @@
       line-height: 1;
       text-align: center;
       font-kerning: normal;
-    }
-
-    html.fonts-ready .reading {
-      font-family: "ZXFMingKeBen", "SimSun", serif;
-      font-weight: 400;
     }
 
     .reading__label {
@@ -387,18 +373,6 @@
       const menuConfirm = document.getElementById("menu-confirm");
       const stage = document.getElementById("stage");
       const themeColor = document.querySelector('meta[name="theme-color"]');
-
-      // Keep the bold SimSun fallback visible until the custom font is usable.
-      if (document.fonts && typeof document.fonts.load === "function") {
-        document.fonts
-          .load('400 16px "ZXFMingKeBen"', "血漢值零壹贰叁肆伍陆柒捌玖拾佰")
-          .then((faces) => {
-            if (faces.length > 0) {
-              document.documentElement.classList.add("fonts-ready");
-            }
-          })
-          .catch(() => {});
-      }
 
       // Every raw value stays eligible. Zero gets the strongest boost,
       // 50 and 100 follow, and all other multiples of five get a slight one.

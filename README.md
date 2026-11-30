@@ -6,7 +6,7 @@
 
 直接用浏览器打开 `index.html`。页面使用本地资源，不需要联网，也不需要启动服务器。
 
-心坊明刻本字体加载完成前，主页面文字会暂时使用 Windows 预装的加粗宋体显示；字体就绪后自动切换。
+主页面文字使用 Windows 预装的加粗宋体（`SimSun`），不依赖外部字体文件。弹窗文字使用黑体。
 
 ## 交互说明
 
@@ -29,8 +29,6 @@
 blood-han-value/
 ├── index.html                        页面结构、样式和交互
 ├── README.md                         项目说明
-├── fonts/
-│   └── ZiXinFangMingKeBen-GuJiBan.ttf  心坊明刻本（古籍版）字体
 └── img/
     ├── dragon.png                    黑龙图案
     └── qing-dragon.png               大清黄龙旗
