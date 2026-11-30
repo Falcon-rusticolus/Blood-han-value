@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#ff8181">
   <title>血漢值</title>
   <link rel="preload" href="fonts/ZiXinFangMingKeBen-GuJiBan.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="img/qing-flag.svg" as="image" type="image/svg+xml">
+  <link rel="preload" href="img/qing-dragon.png" as="image" type="image/png">
   <style>
     @font-face {
       font-family: "ZXFMingKeBen";
       src: url("fonts/ZiXinFangMingKeBen-GuJiBan.ttf") format("truetype");
       font-style: normal;
       font-weight: 400;
-      font-display: block;
+      font-display: swap;
     }
 
     :root {
@@ -94,18 +94,23 @@
       align-items: center;
       gap: clamp(4px, 0.8vmin, 10px);
       color: #000;
-      font-family: "ZXFMingKeBen", "SimSun", serif;
-      font-weight: 400;
+      font-family: "SimSun", "宋体", serif;
+      font-weight: 700;
       line-height: 1;
       text-align: center;
       font-kerning: normal;
+    }
+
+    html.fonts-ready .reading {
+      font-family: "ZXFMingKeBen", "SimSun", serif;
+      font-weight: 400;
     }
 
     .reading__label {
       margin: 0;
       font-family: inherit;
       font-size: clamp(34px, 5.2vmin, 52px);
-      font-weight: 400;
+      font-weight: inherit;
       line-height: 1.06;
       letter-spacing: 0.02em;
     }
@@ -113,7 +118,7 @@
     .reading__number {
       font-family: inherit;
       font-size: clamp(62px, 11vmin, 100px);
-      font-weight: 400;
+      font-weight: inherit;
       line-height: 1.08;
     }
 
@@ -366,7 +371,7 @@
     (() => {
       const ORDER = ["零", "壹", "贰", "叁", "肆", "伍", "陆", "柒", "捌", "玖"];
       const DRAGON_SRC = "img/dragon.png";
-      const FLAG_SRC = "img/qing-flag.svg";
+      const FLAG_SRC = "img/qing-dragon.png";
       const FLAG_BG = "#FECD21";
       const ZERO_DISPLAY_LIMIT = 5;
       const ZERO_WEIGHT = 1.8;
@@ -382,6 +387,18 @@
       const menuConfirm = document.getElementById("menu-confirm");
       const stage = document.getElementById("stage");
       const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      // Keep the bold SimSun fallback visible until the custom font is usable.
+      if (document.fonts && typeof document.fonts.load === "function") {
+        document.fonts
+          .load('400 16px "ZXFMingKeBen"', "血漢值零壹贰叁肆伍陆柒捌玖拾佰")
+          .then((faces) => {
+            if (faces.length > 0) {
+              document.documentElement.classList.add("fonts-ready");
+            }
+          })
+          .catch(() => {});
+      }
 
       // Every raw value stays eligible. Zero gets the strongest boost,
       // 50 and 100 follow, and all other multiples of five get a slight one.

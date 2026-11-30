@@ -6,6 +6,8 @@
 
 直接用浏览器打开 `index.html`。页面使用本地资源，不需要联网，也不需要启动服务器。
 
+心坊明刻本字体加载完成前，主页面文字会暂时使用 Windows 预装的加粗宋体显示；字体就绪后自动切换。
+
 ## 交互说明
 
 - 双击中央图案：重新生成血漢值，并通过黑屏淡入的方式更新画面。
@@ -31,5 +33,5 @@ blood-han-value/
 │   └── ZiXinFangMingKeBen-GuJiBan.ttf  心坊明刻本（古籍版）字体
 └── img/
     ├── dragon.png                    黑龙图案
-    └── qing-flag.svg                 大清黄龙旗
+    └── qing-dragon.png               大清黄龙旗
 ```
